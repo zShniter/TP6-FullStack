@@ -1,0 +1,14 @@
+<h1>Tâches</h1>
+<p>Nombre total de tâches : <%= tasks.length %></p>
+<form action="/api/tasks" method="POST" onsubmit="location.reload();">
+  <input type="text" name="title" placeholder="Nouvelle tâche" required>
+  <button type="submit">Ajouter</button>
+</form>
+<ul>
+  <% tasks.forEach(task => { %>
+    <li>
+      <%= task.title %> - <% if (task.done) { %> Terminée <% } else { %> En cours <% } %>
+    </li>
+  <% }) %>
+</ul>
+<a href="/">Retour à l'accueil</a>
